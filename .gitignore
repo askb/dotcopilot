@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2025 Anil Belur <askb23@gmail.com>
+
+# Node modules (prettier cache)
+node_modules/
+
+# Machine-specific config (never commit)
+config.json
+mcp-config.json
+
+# Local overrides
+*.local.*
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Editor
+*.swp
+*.swo
+*~
+
+# Session state
+session-state/
+history-session-state/
+command-history-state.json

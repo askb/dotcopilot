@@ -1,0 +1,15 @@
+{
+  "banner": "never",
+  "model": "claude-sonnet-4",
+  "render_markdown": true,
+  "screen_reader": false,
+  "theme": "auto",
+  "effortLevel": "high",
+  "trusted_folders": [
+    "REPLACE_WITH_YOUR_GIT_DIR"
+  ],
+  "allowed_urls": [
+    "https://github.com",
+    "https://api.github.com"
+  ]
+}
