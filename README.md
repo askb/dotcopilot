@@ -1,6 +1,9 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <!-- SPDX-FileCopyrightText: 2025 Anil Belur <askb23@gmail.com> -->
 
+![CI](https://github.com/askb/dotcopilot/actions/workflows/ci.yaml/badge.svg)
+![License](https://img.shields.io/github/license/askb/dotcopilot)
+
 # dotcopilot
 
 Personal dotfiles for GitHub Copilot CLI and VS Code Copilot configuration.
@@ -81,7 +84,17 @@ dotcopilot/
 │   └── python-tool/               # For Python CLI tools
 ├── .github/workflows/
 │   ├── ci.yaml                    # Lint, shellcheck, test-install
-│   └── release.yaml               # Tag-based releases
+│   ├── release.yaml               # Tag-based releases
+│   ├── issue-triage.md            # AI: auto-label new issues
+│   ├── pr-review.md               # AI: standards compliance review
+│   ├── docs-sync.md               # AI: weekly README tree check
+│   └── health-report.md           # AI: monthly health assessment
+├── .github/
+│   ├── dependabot.yml             # Automated dependency updates
+│   ├── PULL_REQUEST_TEMPLATE.md   # PR checklist template
+│   └── ISSUE_TEMPLATE/            # Issue form templates
+│       ├── bug.yaml
+│       └── feature.yaml
 └── LICENSES/
     └── Apache-2.0.txt             # REUSE compliance
 ```
@@ -191,6 +204,20 @@ mkdir -p .github/instructions
 cp ~/git/dotcopilot/templates/odl-project/instructions/*.instructions.md \
     .github/instructions/
 ```
+
+## Agentic Workflows
+
+This repository uses [GitHub Agentic Workflows](https://github.com/github/gh-aw)
+(`gh aw`) to automate repository maintenance with AI-powered agents.
+
+| Workflow                                            | Trigger             | Purpose                                     |
+| --------------------------------------------------- | ------------------- | ------------------------------------------- |
+| [Issue Triage](.github/workflows/issue-triage.md)   | Issue opened/edited | Labels issues and posts guidance            |
+| [PR Review](.github/workflows/pr-review.md)         | PR opened/synced    | Checks SPDX headers, shellcheck, secrets    |
+| [Docs Sync](.github/workflows/docs-sync.md)         | Weekly (Monday)     | Verifies README tree matches repo structure |
+| [Health Report](.github/workflows/health-report.md) | Monthly (1st)       | Generates repository health assessment      |
+
+See `.github/workflows/` for the full workflow definitions.
 
 ## Contributing
 
